@@ -48,9 +48,14 @@ const yText = useMemo(() => ydoc.getText("monaco"), [ydoc])
   useEffect(() => {
     if(username){
 
-      const provider = new SocketIOProvider("http://localhost:3000","monaco", ydoc,{
-      autoConnect: true,
-    })
+      const provider = new SocketIOProvider(
+  import.meta.env.VITE_BACKEND_URL,
+  "monaco",
+  ydoc,
+  {
+    autoConnect: true,
+  }
+)
     
     provider.awareness.setLocalStateField("user",{ username })
 
